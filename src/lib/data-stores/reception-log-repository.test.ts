@@ -30,6 +30,13 @@ afterEach(() => {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+// fixture の日付は必ず「今」からの相対で作る。固定の日付だと、既定の保持日数（受付履歴 180 日・
+// 監査ログ 365 日）を過ぎた日から、保持期間の判定が正しく働いた結果として読み取りが 0 件になり、
+// 並び順や置換のテストまで落ちる（2026-12-27 から順に発生した）。
+const BASE_MS = Date.now() - 3 * DAY_MS;
+/** BASE から `offsetMs` ずらした時刻（ISO）。既定の保持期間の内側に必ず入る。 */
+const isoAt = (offsetMs = 0): string => new Date(BASE_MS + offsetMs).toISOString();
+
 function rcpLog(over: Partial<ReceptionLog> & { id: string; createdAt: string }): ReceptionLog {
   return {
     receptionId: `rcp-${over.id}`,
@@ -51,26 +58,26 @@ describe('DataBackedReceptionLogRepository (#274 ⑥)', () => {
   it('list は新しい順（createdAt 降順）で返す', async () => {
     __resetBackend();
     const repo = new DataBackedReceptionLogRepository();
-    await repo.put(rcpLog({ id: 'a', createdAt: '2026-07-01T00:00:00.000Z' }));
-    await repo.put(rcpLog({ id: 'b', createdAt: '2026-07-02T00:00:00.000Z' }));
-    await repo.put(rcpLog({ id: 'c', createdAt: '2026-06-30T00:00:00.000Z' }));
+    await repo.put(rcpLog({ id: 'a', createdAt: isoAt() }));
+    await repo.put(rcpLog({ id: 'b', createdAt: isoAt(DAY_MS) }));
+    await repo.put(rcpLog({ id: 'c', createdAt: isoAt(-DAY_MS) }));
     expect((await repo.list()).map((l) => l.id)).toEqual(['b', 'a', 'c']);
   });
 
   it('listSince は sinceIso を含む範囲（>=）のみを新しい順で返す（#254 の範囲クエリ固定）', async () => {
     __resetBackend();
     const repo = new DataBackedReceptionLogRepository();
-    await repo.put(rcpLog({ id: 'old', createdAt: '2026-06-30T23:59:59.999Z' }));
-    await repo.put(rcpLog({ id: 'edge', createdAt: '2026-07-01T00:00:00.000Z' }));
-    await repo.put(rcpLog({ id: 'new', createdAt: '2026-07-02T00:00:00.000Z' }));
-    const since = await repo.listSince('2026-07-01T00:00:00.000Z');
+    await repo.put(rcpLog({ id: 'old', createdAt: isoAt(-1) }));
+    await repo.put(rcpLog({ id: 'edge', createdAt: isoAt() }));
+    await repo.put(rcpLog({ id: 'new', createdAt: isoAt(DAY_MS) }));
+    const since = await repo.listSince(isoAt());
     expect(since.map((l) => l.id)).toEqual(['new', 'edge']); // 境界を含む・降順・old は出ない
   });
 
   it('findByReceptionId は一致の 1 件を返し、put は同一 id を置換する（fallbackUsed 更新経路）', async () => {
     __resetBackend();
     const repo = new DataBackedReceptionLogRepository();
-    await repo.put(rcpLog({ id: 'a', createdAt: '2026-07-01T00:00:00.000Z' }));
+    await repo.put(rcpLog({ id: 'a', createdAt: isoAt() }));
     const found = await repo.findByReceptionId('rcp-a');
     expect(found?.id).toBe('a');
     await repo.put({ ...found!, fallbackUsed: true });
@@ -82,7 +89,7 @@ describe('DataBackedReceptionLogRepository (#274 ⑥)', () => {
   it('reset で初期状態へ戻る（テスト導線）', async () => {
     __resetBackend();
     const repo = new DataBackedReceptionLogRepository();
-    await repo.put(rcpLog({ id: 'a', createdAt: '2026-07-01T00:00:00.000Z' }));
+    await repo.put(rcpLog({ id: 'a', createdAt: isoAt() }));
     await repo.reset();
     expect(await repo.list()).toEqual([]);
   });
@@ -90,7 +97,7 @@ describe('DataBackedReceptionLogRepository (#274 ⑥)', () => {
   it('put が付与する ttl は返却時に見えず（内部属性）、既定保持日数を過ぎると読み取りから外れる（#313）', async () => {
     __resetBackend();
     const repo = new DataBackedReceptionLogRepository();
-    const createdAt = '2026-07-01T00:00:00.000Z';
+    const createdAt = isoAt();
     await repo.put(rcpLog({ id: 'a', createdAt }));
 
     const [before] = await repo.list();
@@ -110,10 +117,10 @@ describe('DataBackedReceptionLogRepository (#274 ⑥)', () => {
     await new DataBackedTenantLimitsRepository().put({
       id: tenantId,
       receptionLogRetentionDays: 1,
-      updatedAt: '2026-07-01T00:00:00.000Z',
+      updatedAt: isoAt(),
     });
     const repo = new DataBackedReceptionLogRepository();
-    const createdAt = '2026-07-01T00:00:00.000Z';
+    const createdAt = isoAt();
     await repo.put(rcpLog({ id: 'a', createdAt }));
 
     vi.useFakeTimers();
@@ -132,8 +139,8 @@ describe('DataBackedAuditLogRepository (#274 ⑥)', () => {
       targetType: 'reception',
       targetId: 'rcp-1',
     };
-    await repo.put({ ...base, id: 'a1', at: '2026-07-01T00:00:00.000Z' });
-    await repo.put({ ...base, id: 'a2', at: '2026-07-02T00:00:00.000Z' });
+    await repo.put({ ...base, id: 'a1', at: isoAt() });
+    await repo.put({ ...base, id: 'a2', at: isoAt(DAY_MS) });
     expect((await repo.list()).map((l) => l.id)).toEqual(['a2', 'a1']);
     await repo.reset();
     expect(await repo.list()).toEqual([]);
@@ -142,7 +149,7 @@ describe('DataBackedAuditLogRepository (#274 ⑥)', () => {
   it('put が付与する ttl は返却時に見えず、既定保持日数（受付履歴より長め）を過ぎると読み取りから外れる（#313）', async () => {
     __resetBackend();
     const repo = new DataBackedAuditLogRepository();
-    const at = '2026-07-01T00:00:00.000Z';
+    const at = isoAt();
     await repo.put({
       id: 'a1',
       at,
@@ -167,10 +174,10 @@ describe('DataBackedAuditLogRepository (#274 ⑥)', () => {
     await new DataBackedTenantLimitsRepository().put({
       id: tenantId,
       auditLogRetentionDays: 1, // 下限より大幅に短い要求 → 下限へ切り上げられるはず
-      updatedAt: '2026-07-01T00:00:00.000Z',
+      updatedAt: isoAt(),
     });
     const repo = new DataBackedAuditLogRepository();
-    const at = '2026-07-01T00:00:00.000Z';
+    const at = isoAt();
     await repo.put({
       id: 'a1',
       at,

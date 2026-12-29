@@ -263,7 +263,7 @@
    "Properties": {
     "Code": {
      "S3Bucket": "cdk-orcloud01-assets-123456789012-ap-northeast-1",
-     "S3Key": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip"
+     "S3Key": "6dba3da2af96b69a187d689b326e5272b9abc8671c0427845a8bed243e02877d.zip"
     },
     "Timeout": 900,
     "MemorySize": 128,
@@ -293,7 +293,7 @@
    ],
    "Metadata": {
     "aws:cdk:path": "OpenReception-Web-dev/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler",
-    "aws:asset:path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+    "aws:asset:path": "asset.6dba3da2af96b69a187d689b326e5272b9abc8671c0427845a8bed243e02877d",
     "aws:asset:property": "Code"
    }
   },
@@ -302,13 +302,13 @@
    "Properties": {
     "Content": {
      "S3Bucket": "cdk-orcloud01-assets-123456789012-ap-northeast-1",
-     "S3Key": "a72522445441e9b66c2f16956c54d4786af8c61c156b80c48a6e7c32fcc49023.zip"
+     "S3Key": "5282dd8834f72989d02d8e1285759607802733a5bc576f84714b2e486d797fef.zip"
     },
     "Description": "/opt/awscli/aws"
    },
    "Metadata": {
     "aws:cdk:path": "OpenReception-Web-dev/AssetDeployment/AwsCliLayer/Resource",
-    "aws:asset:path": "asset.a72522445441e9b66c2f16956c54d4786af8c61c156b80c48a6e7c32fcc49023.zip",
+    "aws:asset:path": "asset.5282dd8834f72989d02d8e1285759607802733a5bc576f84714b2e486d797fef.zip",
     "aws:asset:is-bundled": false,
     "aws:asset:property": "Content"
    }
@@ -326,7 +326,7 @@
      "cdk-orcloud01-assets-123456789012-ap-northeast-1"
     ],
     "SourceObjectKeys": [
-     "506e1127c6958e4be52c40a07e737a073ca4da4a75070cadec3f3e65436a1cdc.zip"
+     "6914de6dd862ba8b00e744ecfb78ff2d3c3731396752e8e4c914072882295fd4.zip"
     ],
     "DestinationBucketName": {
      "Ref": "AssetBucket1D025086"
@@ -506,9 +506,12 @@
   "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536": {
    "Type": "AWS::Lambda::Function",
    "Properties": {
+    "Architectures": [
+     "arm64"
+    ],
     "Code": {
      "S3Bucket": "cdk-orcloud01-assets-123456789012-ap-northeast-1",
-     "S3Key": "97e9ebf0b174a5c8f7faa505739022b7f509edddffcab9211dcd08b759944c4f.zip"
+     "S3Key": "a12efc822af4855efaddc35cac5d42dfa7a132ded579c17dbca95a4a89d0db43.zip"
     },
     "Environment": {
      "Variables": {
@@ -521,6 +524,7 @@
       "Ref": "AssetDeploymentAwsCliLayerC0B4D779"
      }
     ],
+    "MemorySize": 1024,
     "Role": {
      "Fn::GetAtt": [
       "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265",
@@ -558,7 +562,7 @@
    ],
    "Metadata": {
     "aws:cdk:path": "OpenReception-Web-dev/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Resource",
-    "aws:asset:path": "asset.97e9ebf0b174a5c8f7faa505739022b7f509edddffcab9211dcd08b759944c4f",
+    "aws:asset:path": "asset.a12efc822af4855efaddc35cac5d42dfa7a132ded579c17dbca95a4a89d0db43",
     "aws:asset:is-bundled": false,
     "aws:asset:property": "Code"
    }
@@ -858,7 +862,7 @@
     ],
     "Code": {
      "S3Bucket": "cdk-orcloud01-assets-123456789012-ap-northeast-1",
-     "S3Key": "7d4121075d2726b8cc35a71c83c4395cb12fcee9dcbf37c890012827fe95c5dd.zip"
+     "S3Key": "7b51b74093aefa6d96a17c633bb9e0bc1bbbf02fb08ae949ce88f36e8a047894.zip"
     },
     "Environment": {
      "Variables": {
@@ -954,7 +958,7 @@
    ],
    "Metadata": {
     "aws:cdk:path": "OpenReception-Web-dev/ServerFn/Resource",
-    "aws:asset:path": "asset.7d4121075d2726b8cc35a71c83c4395cb12fcee9dcbf37c890012827fe95c5dd",
+    "aws:asset:path": "asset.7b51b74093aefa6d96a17c633bb9e0bc1bbbf02fb08ae949ce88f36e8a047894",
     "aws:asset:is-bundled": false,
     "aws:asset:property": "Code"
    }
@@ -1260,7 +1264,7 @@
     ],
     "Code": {
      "S3Bucket": "cdk-orcloud01-assets-123456789012-ap-northeast-1",
-     "S3Key": "1cb7ef7b6fcbcb7cd7b2f4df1fd742d36a79123c260ebfa1e7f1843ff4a33fe7.zip"
+     "S3Key": "95ddc20db4b3036dfd184c5d8c980213d8c8dea882bf0bc798716b9097bf4ff2.zip"
     },
     "Environment": {
      "Variables": {
@@ -1315,7 +1319,7 @@
    ],
    "Metadata": {
     "aws:cdk:path": "OpenReception-Web-dev/ImageFn/Resource",
-    "aws:asset:path": "asset.1cb7ef7b6fcbcb7cd7b2f4df1fd742d36a79123c260ebfa1e7f1843ff4a33fe7",
+    "aws:asset:path": "asset.95ddc20db4b3036dfd184c5d8c980213d8c8dea882bf0bc798716b9097bf4ff2",
     "aws:asset:is-bundled": false,
     "aws:asset:property": "Code"
    }
@@ -1334,33 +1338,6 @@
    },
    "Metadata": {
     "aws:cdk:path": "OpenReception-Web-dev/ImageFn/FunctionUrl/Resource"
-   }
-  },
-  "ImageFnCloudFrontOacInvokeFunctionE7C31E3A": {
-   "Type": "AWS::Lambda::Permission",
-   "Properties": {
-    "Action": "lambda:InvokeFunction",
-    "FunctionName": {
-     "Fn::GetAtt": [
-      "ImageFnCD541B83",
-      "Arn"
-     ]
-    },
-    "Principal": "cloudfront.amazonaws.com",
-    "SourceArn": {
-     "Fn::Join": [
-      "",
-      [
-       "arn:aws:cloudfront::123456789012:distribution/",
-       {
-        "Ref": "Distribution830FAC52"
-       }
-      ]
-     ]
-    }
-   },
-   "Metadata": {
-    "aws:cdk:path": "OpenReception-Web-dev/ImageFn/CloudFrontOacInvokeFunction"
    }
   },
   "ImageCachePolicy3A3980AA": {
@@ -1494,6 +1471,42 @@
    },
    "Metadata": {
     "aws:cdk:path": "OpenReception-Web-dev/Distribution/Origin2/InvokeFromApiForOpenReceptionWebdevDistributionOrigin20C7BB572"
+   }
+  },
+  "DistributionOrigin2InvokeFunctionFromCloudFrontForOpenReceptionWebdevDistributionOrigin20C7BB572EA922288": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ImageFnFunctionUrlBBD47D3E",
+      "FunctionArn"
+     ]
+    },
+    "InvokedViaFunctionUrl": true,
+    "Principal": "cloudfront.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":cloudfront::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":distribution/",
+       {
+        "Ref": "Distribution830FAC52"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OpenReception-Web-dev/Distribution/Origin2/InvokeFunctionFromCloudFrontForOpenReceptionWebdevDistributionOrigin20C7BB572"
    }
   },
   "DistributionOrigin3S3OriginAccessControl9DA31435": {
@@ -1762,7 +1775,7 @@
   "CDKMetadata": {
    "Type": "AWS::CDK::Metadata",
    "Properties": {
-    "Analytics": "v2:deflate64:H4sIAAAAAAAA/5VSwYrbMBD9ls1ZUUsCPfSWdej2sJCQdHspJcjyxDuJrAkaadMg9O9FlrPxtttDwTBP7715jDWaydmnufx4p8481c1xarCWceuVPgp15l3kuYz3QR/Bi2pvC/oRJx3+Qjv5PBm3ZT/PZS+xLNZF8LQEAx5W9QG050n6KYq0JoP6ckst5//ILg1brzx0YMfR94ohCZ7vYgMnQ5csD03LV0IoZvAsF7kkYVRXN0rGam8f1QXcd3CMZMUWbWvAk/0SrPaZeQXV/m/yyZnMD2UNrkPOOUmg6mTckIEs9PV2AwUl0Vys6qipZfym6uLsQRKGWpbxkdoHR+GUhStOQlNr0ZOMTwxuTVQmuOIrqAzmvx5JhUlCGwrN3pH1MlZKP8NtsPFxA3wiy/AVVAOOb6b3hSWyd1iHP69n5bBFu9AamCuy3pV536O383+Yx9kpiSqwp24DTMFpGEYa8Btp7egFG3D5gYh+8VuvWrTtsP6dyavfqTNrg3Jx5spg/xrEOHwV/Cn4JCw1IA/84WU2k/m7OzDi1AXrsQO5KfU3EKo06GEDAAA="
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/5VSwY7TMBD9lu3ZNasWCcGtmwo4rNSqYbkgVDnONEzreCqPvaWy/O/IdboNsBw4zfN7b57GHs/k7N17eX+nTjzV7WFqsJGx9kofhDrxNvJcxoegD+BFtbMFfYuTHn+inXyYjNuyn+fyIrEs1kXwtAQDHlbNHrTnSfouirQmg/p8Sy3n/8guDbVXHnqw4+gHxZAEz7exhaOhc5aHpuULIRQzeJaLXJIwqm9aJWO1s4/qDO4rOEayokbbGfBkPwarfWZeQLX7m3xyJvNDWYPrkXNOEqh6GTdkIAuXenuBgpJoz1b11DYyflFNcV5AEoY6lvGRuk+OwjELV5yEps6iJxmfGNyaqExwxVdQGcy3HkmFSUIbCu3OkfUyVkr/gNtg4+MG+EiW4TOoFhzfTK8LS2TvsAl/Ps/KYYd2oTUwV2S9K/O+Rtfzf5jH2SmJKrCnfgNMwWkYRhrwb9La0TO24PIHEZfF1151aLth/VuTV79VJ9YG5eLElcHLbxDj8FXwx+CTsNSC3POb59lMzt7K+7s9I05dsB57kJtSfwGjc+xTYQMAAA=="
    },
    "Metadata": {
     "aws:cdk:path": "OpenReception-Web-dev/CDKMetadata/Default"
@@ -1855,7 +1868,7 @@
    "Properties": {
     "Code": {
      "S3Bucket": "cdk-orcloud01-assets-123456789012-ap-northeast-1",
-     "S3Key": "08b23c75a1fe108c9fbd7896f6d7a668289c804be7852d611aecf2a0b501279f.zip"
+     "S3Key": "e85f121a37e8f08b699ed379d86800b70a9e3204de932db16379efc4eb8a7605.zip"
     },
     "Timeout": 900,
     "MemorySize": 128,
@@ -1873,7 +1886,7 @@
    ],
    "Metadata": {
     "aws:cdk:path": "OpenReception-Web-dev/Custom::CrossRegionExportWriterCustomResourceProvider/Handler",
-    "aws:asset:path": "asset.08b23c75a1fe108c9fbd7896f6d7a668289c804be7852d611aecf2a0b501279f",
+    "aws:asset:path": "asset.e85f121a37e8f08b699ed379d86800b70a9e3204de932db16379efc4eb8a7605",
     "aws:asset:property": "Code"
    }
   }
