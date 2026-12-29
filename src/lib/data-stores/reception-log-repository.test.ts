@@ -8,7 +8,7 @@
  *   - findByReceptionId は receptionId 一致の最新 1 件。
  * 監査エントリの組み立て・PII 最小化は reception-log-store.test.ts が固定する。
  */
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AuditLog, ReceptionLog } from '@/domain/reception/log';
 import {
   DEFAULT_AUDIT_LOG_RETENTION_DAYS,
@@ -22,6 +22,16 @@ import {
   DataBackedAuditLogRepository,
   DataBackedReceptionLogRepository,
 } from './reception-log-repository';
+
+// fixture の日付（2026-06-30〜07-02）は固定なので、読み取り側の「今」も固定する。実時刻のままだと
+// 既定の保持日数（受付履歴 180 日・監査ログはそれより長い）を過ぎた日から、保持期間の判定が正しく
+// 働いた結果として読み取りが 0 件になり、並び順や置換のテストまで落ちる（2026-12-27 から順に発生）。
+// 保持期間そのもののテストは、各テストの中で時刻を進めて確かめる。
+const FIXTURE_NOW = new Date('2026-07-03T00:00:00.000Z');
+
+beforeEach(() => {
+  vi.setSystemTime(FIXTURE_NOW);
+});
 
 afterEach(() => {
   __resetBackend();
