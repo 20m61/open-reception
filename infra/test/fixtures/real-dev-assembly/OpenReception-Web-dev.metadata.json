@@ -3,9 +3,13 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
-        "...node internals, ts-node, ts-node..."
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
+        "...node internals, ts-node, ts-node, ts-node..."
       ]
+    },
+    {
+      "type": "aws:cdk:templateFile",
+      "data": "OpenReception-Web-dev.template.json"
     },
     {
       "type": "aws:cdk:stack-tags",
@@ -58,7 +62,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:467:7)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -72,7 +76,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:471:7)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -85,8 +89,8 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:775:5)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:764:5)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -99,8 +103,8 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:779:5)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:768:5)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -113,8 +117,8 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:783:5)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:772:5)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -127,8 +131,8 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:787:5)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:776:5)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -175,7 +179,7 @@
       "data": [
         "...new Bucket2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:290:25)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     },
@@ -222,7 +226,7 @@
       "data": [
         "...new BucketDeployment2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:305:5)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)"
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)"
       ]
     }
   ],
@@ -236,7 +240,7 @@
       "data": [
         "...new Table2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:318:23)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -252,7 +256,7 @@
         "...new LogGroup2 in aws-cdk-lib...",
         "makeLogGroup (/home/user/open-reception/infra/lib/stacks/web-stack.ts:287:7)",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:347:17)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -267,7 +271,7 @@
       "data": [
         "...new Function2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:338:22)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -280,9 +284,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "...WrappedClass.addFunctionUrl in aws-cdk-lib...",
+        "...PropertyInjectable.addFunctionUrl in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:489:34)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -295,9 +299,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "...WrappedClass.addFunctionUrl in aws-cdk-lib...",
+        "...PropertyInjectable.addFunctionUrl in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:489:34)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -312,7 +316,7 @@
       "data": [
         "...new UserPool2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:429:24)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -328,7 +332,7 @@
         "...new LogGroup2 in aws-cdk-lib...",
         "makeLogGroup (/home/user/open-reception/infra/lib/stacks/web-stack.ts:287:7)",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:504:17)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -343,22 +347,7 @@
       "data": [
         "...new Function2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:495:21)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
-        "...node internals, ts-node, ts-node..."
-      ]
-    }
-  ],
-  "/OpenReception-Web-dev/ImageFn/CloudFrontOacInvokeFunction": [
-    {
-      "type": "aws:cdk:logicalId",
-      "data": "ImageFnCloudFrontOacInvokeFunctionE7C31E3A"
-    },
-    {
-      "type": "aws:cdk:creationStack",
-      "data": [
-        "...WrappedClass.addPermission in aws-cdk-lib...",
-        "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:735:13)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -373,7 +362,7 @@
       "data": [
         "...new CachePolicy2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:551:30)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -388,7 +377,7 @@
       "data": [
         "...new ResponseHeadersPolicy2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:565:33)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -403,7 +392,7 @@
       "data": [
         "...new Distribution2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:638:26)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -417,7 +406,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...App.synth in aws-cdk-lib...",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:219:5)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:234:5)",
         "...node internals..."
       ]
     }
@@ -430,9 +419,8 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "...App.synth in aws-cdk-lib...",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:219:5)",
-        "...node internals..."
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
       ]
     }
   ],
@@ -444,9 +432,8 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "...App.synth in aws-cdk-lib...",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:219:5)",
-        "...node internals..."
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
       ]
     }
   ],
@@ -458,9 +445,8 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "...App.synth in aws-cdk-lib...",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:219:5)",
-        "...node internals..."
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
       ]
     }
   ],
@@ -472,9 +458,8 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "...App.synth in aws-cdk-lib...",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:219:5)",
-        "...node internals..."
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
       ]
     }
   ],
@@ -486,9 +471,8 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "...App.synth in aws-cdk-lib...",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:219:5)",
-        "...node internals..."
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
       ]
     }
   ],
@@ -528,7 +512,7 @@
       "data": [
         "...new Bucket2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:290:25)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)"
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)"
       ]
     },
     {
@@ -561,7 +545,7 @@
       "data": [
         "...new BucketDeployment2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:305:5)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node..."
       ]
     }
@@ -576,7 +560,7 @@
       "data": [
         "...new BucketDeployment2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:305:5)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node..."
       ]
     }
@@ -604,7 +588,7 @@
       "data": [
         "...new Function2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:338:22)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -617,9 +601,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "...WrappedClass.addFunctionUrl in aws-cdk-lib...",
+        "...PropertyInjectable.addFunctionUrl in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:489:34)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -632,9 +616,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "...WrappedClass.addClient in aws-cdk-lib...",
+        "...PropertyInjectable.addClient in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:441:39)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -649,7 +633,7 @@
       "data": [
         "...new Function2 in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:495:21)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -662,9 +646,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "...WrappedClass.addFunctionUrl in aws-cdk-lib...",
+        "...PropertyInjectable.addFunctionUrl in aws-cdk-lib...",
         "new WebStack (/home/user/open-reception/infra/lib/stacks/web-stack.ts:517:32)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:108:13)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:115:13)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -677,7 +661,21 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        ".../home/user/open-reception/infra/node_modules/aws-cdk-lib/aws-cloudfront/lib/distribution.js:1:148 in aws-cdk-lib...",
+        ".../home/user/open-reception/infra/node_modules/aws-cdk-lib/aws-cloudfront/lib/distribution.js:1:156 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/OpenReception-Web-dev/Distribution/Origin2/InvokeFunctionFromCloudFrontForOpenReceptionWebdevDistributionOrigin20C7BB572": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DistributionOrigin2InvokeFunctionFromCloudFrontForOpenReceptionWebdevDistributionOrigin20C7BB572EA922288"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../home/user/open-reception/infra/node_modules/aws-cdk-lib/aws-cloudfront/lib/distribution.js:1:156 in aws-cdk-lib...",
         "Array.forEach (:)",
         "...aws-cdk-lib..."
       ]
@@ -743,7 +741,7 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        ".../home/user/open-reception/infra/node_modules/aws-cdk-lib/aws-cloudfront/lib/distribution.js:1:148 in aws-cdk-lib...",
+        ".../home/user/open-reception/infra/node_modules/aws-cdk-lib/aws-cloudfront/lib/distribution.js:1:156 in aws-cdk-lib...",
         "Array.forEach (:)",
         "...aws-cdk-lib..."
       ]
@@ -757,7 +755,7 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        ".../home/user/open-reception/infra/node_modules/aws-cdk-lib/aws-cloudfront/lib/distribution.js:1:148 in aws-cdk-lib...",
+        ".../home/user/open-reception/infra/node_modules/aws-cdk-lib/aws-cloudfront/lib/distribution.js:1:156 in aws-cdk-lib...",
         "Array.forEach (:)",
         "...aws-cdk-lib..."
       ]

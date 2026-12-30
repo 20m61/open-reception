@@ -3,9 +3,13 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:157:32)",
-        "...node internals, ts-node, ts-node..."
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:164:32)",
+        "...node internals, ts-node, ts-node, ts-node..."
       ]
+    },
+    {
+      "type": "aws:cdk:templateFile",
+      "data": "OpenReception-CfMon-dev.template.json"
     },
     {
       "type": "aws:cdk:stack-tags",
@@ -75,7 +79,7 @@
       "data": [
         "...new Topic2 in aws-cdk-lib...",
         "new CloudFrontMonitoringStack (/home/user/open-reception/infra/lib/stacks/cloudfront-monitoring-stack.ts:59:18)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:157:32)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:164:32)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -90,7 +94,7 @@
       "data": [
         "...Metric.createAlarm in aws-cdk-lib...",
         "new CloudFrontMonitoringStack (/home/user/open-reception/infra/lib/stacks/cloudfront-monitoring-stack.ts:74:41)",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:157:32)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:164:32)",
         "...node internals, ts-node, ts-node..."
       ]
     }
@@ -104,7 +108,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...App.synth in aws-cdk-lib...",
-        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:219:5)",
+        "<anonymous> (/home/user/open-reception/infra/bin/open-reception.ts:234:5)",
         "...node internals..."
       ]
     }

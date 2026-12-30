@@ -94,7 +94,7 @@
   "CDKMetadata": {
    "Type": "AWS::CDK::Metadata",
    "Properties": {
-    "Analytics": "v2:deflate64:H4sIAAAAAAAA/yWJQQqDMBAA3+I9WSWF3os/0N5lu7G4GpPiRnMI+XtRYWAGxoB5PqCpMIkmu2jHH8h9RFoUJhmyeIH8Dj8m1X79FUWRC7tNGGmC/HK4ree7opSifLAjzFIfxsBJNQuz3nYfeR2hu/0HqnQPhXgAAAA="
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/yXJQQrCMBBA0bN0n0zLIIhL6Q3UvYyTlk6bJtJJzSLk7mJd/QcfAc8X6BrKatkt1ssLyj0RL4ayPosGhfKIb2HTj+FANezj7jIlnqBcPW3r7x2otZoQ3QCzth9EwBN0zawidttDknWA279fxudBungAAAA="
    },
    "Metadata": {
     "aws:cdk:path": "OpenReception-CfMon-dev/CDKMetadata/Default"
@@ -183,7 +183,7 @@
    "Properties": {
     "Code": {
      "S3Bucket": "cdk-orcloud01-assets-123456789012-us-east-1",
-     "S3Key": "f8b7112ff78fd0b6fab4c6b048fc1da9945198135db9a1e6b1d5cb4599d5a3d2.zip"
+     "S3Key": "72ae571d685f17a6d58dd21ffdf2f0f2fcc45102bdc4916e15129abb2525b48f.zip"
     },
     "Timeout": 900,
     "MemorySize": 128,
@@ -201,7 +201,7 @@
    ],
    "Metadata": {
     "aws:cdk:path": "OpenReception-CfMon-dev/Custom::CrossRegionExportReaderCustomResourceProvider/Handler",
-    "aws:asset:path": "asset.f8b7112ff78fd0b6fab4c6b048fc1da9945198135db9a1e6b1d5cb4599d5a3d2",
+    "aws:asset:path": "asset.72ae571d685f17a6d58dd21ffdf2f0f2fcc45102bdc4916e15129abb2525b48f",
     "aws:asset:property": "Code"
    }
   }

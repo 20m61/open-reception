@@ -70,7 +70,7 @@ const evaluate = (assembly: string): { result: string; violations: Array<{ rule:
 const rules = (assembly: string): string[] => evaluate(assembly).violations.map((v) => v.rule);
 
 /** The AWS CLI layer zip of the real assembly is `@aws-cdk/asset-awscli-v1`'s `lib/layer.zip` (21 MB, not committed). */
-const AWSCLI_LAYER_ASSET = 'asset.a72522445441e9b66c2f16956c54d4786af8c61c156b80c48a6e7c32fcc49023.zip';
+const AWSCLI_LAYER_ASSET = 'asset.5282dd8834f72989d02d8e1285759607802733a5bc576f84714b2e486d797fef.zip';
 const AWSCLI_LAYER_ZIP = resolve(__dirname, '../node_modules/@aws-cdk/asset-awscli-v1/lib/layer.zip');
 
 /** Copy the pinned provider code directories of the real fixture (byte-exact) and the layer zip into a copy. */
@@ -1634,7 +1634,7 @@ describe('trusted policy v2: second review', () => {
         ['an environment (NODE_OPTIONS)', (p: J) => (p.Environment = { Variables: { NODE_OPTIONS: '--require /tmp/x.js' } })],
         ['another handler', (p: J) => (p.Handler = 'other.handler')],
         ['a layer', (p: J) => (p.Layers = [{ Ref: 'AssetDeploymentAwsCliLayerC0B4D779' }])],
-        ['code from another asset', (p: J) => (p.Code.S3Key = '7d4121075d2726b8cc35a71c83c4395cb12fcee9dcbf37c890012827fe95c5dd.zip')],
+        ['code from another asset', (p: J) => (p.Code.S3Key = '7b51b74093aefa6d96a17c633bb9e0bc1bbbf02fb08ae949ce88f36e8a047894.zip')],
         ['code from another bucket', (p: J) => (p.Code.S3Bucket = 'cdk-orcloud01-assets-123456789012-us-east-1')],
       ])('denies a pinned provider with %s', (_label, change) => {
         expect(realRules(realWith((f) => change(web(f)[WRITER]!.Properties)))).toContain('PROVIDER_CODE_NOT_REVIEWED');
@@ -1785,7 +1785,7 @@ describe('trusted policy v2: second review', () => {
         // `ext` is a link to a directory outside the assembly; the manifest names `ext/<asset dir>`.
         const outside = mkdtempSync(join(tmpdir(), 'or-broker-outside-'));
         roots.push(outside);
-        const WRITER_DIR = 'asset.08b23c75a1fe108c9fbd7896f6d7a668289c804be7852d611aecf2a0b501279f';
+        const WRITER_DIR = 'asset.e85f121a37e8f08b699ed379d86800b70a9e3204de932db16379efc4eb8a7605';
         const a = realWith((f, r) => {
           cpSync(join(REAL, WRITER_DIR), join(outside, WRITER_DIR), { recursive: true });
           execFileSync('ln', ['-s', outside, join(r, 'ext')]);
@@ -1814,7 +1814,7 @@ describe('trusted policy v2: second review', () => {
       it.each([
         ['another description', (p: J) => (p.Description = 'x')],
         ['an extra property', (p: J) => (p.CompatibleRuntimes = ['nodejs20.x'])],
-        ['content from another key', (p: J) => (p.Content.S3Key = '7d4121075d2726b8cc35a71c83c4395cb12fcee9dcbf37c890012827fe95c5dd.zip')],
+        ['content from another key', (p: J) => (p.Content.S3Key = '7b51b74093aefa6d96a17c633bb9e0bc1bbbf02fb08ae949ce88f36e8a047894.zip')],
         ['content from another bucket', (p: J) => (p.Content.S3Bucket = 'cdk-orcloud01-assets-123456789012-us-east-1')],
         ['an extra content key', (p: J) => (p.Content.S3ObjectVersion = 'v1')],
       ])('denies the pinned layer with %s', (_label, change) => {

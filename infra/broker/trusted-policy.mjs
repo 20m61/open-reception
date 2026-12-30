@@ -44,32 +44,39 @@ export const REVIEWED_CARVE_OUT_ROLES = Object.freeze({
  * handler, no environment / layers, and code whose directory digest (see `treeDigest`) equals the
  * aws-cdk-lib handler reviewed here. Any other function running as one of these roles is denied.
  * A CDK upgrade that changes a handler changes the digest and is a policy change.
+ *
+ * 2026-12-29 (aws-cdk-lib 2.273.0 -> 2.279.0): all three re-pinned (were `c85818e2...c25280`,
+ * `55ab878a...a8e465`, `995bb422...39570b`). Only the bundled custom-resource framework around the
+ * handlers changed: values in logged events / responses can now be redacted. The handlers' own code is
+ * unchanged (`index.js` of the export writer / reader is byte-identical). To recompute: synthesize the
+ * three stacks with the Validation synth flags and hash each function's `asset.<hash>` directory, i.e.
+ * SHA-256 over `<relative path>\0<sha256 of the file>\n` per file, sorted by path.
  */
 export const PINNED_PROVIDER_FUNCTIONS = Object.freeze({
   CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F: Object.freeze({
     role: 'CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092',
     handler: 'index.handler',
     customType: 'Custom::S3AutoDeleteObjects',
-    codeDigest: 'c85818e2a87fe325f46222ff8803b09e1cf2621d8558c0debbb13f4e6fc25280',
+    codeDigest: '11fd1f0b438799d970b6ac8ea8df49950abed4bccdf49adaf02d6a3090d6035d',
   }),
   CustomCrossRegionExportWriterCustomResourceProviderHandlerD8786E8A: Object.freeze({
     role: 'CustomCrossRegionExportWriterCustomResourceProviderRoleC951B1E1',
     handler: '__entrypoint__.handler',
     customType: 'Custom::CrossRegionExportWriter',
-    codeDigest: '55ab878a83a06a76b47733bf8c40d408f6e0136df7c5a062e1307bf605a8e465',
+    codeDigest: '07cb86641f66d2e7335744343c9f34db46d5ebe478a49ebd56ec53bf0e49cac8',
   }),
   CustomCrossRegionExportReaderCustomResourceProviderHandler46647B68: Object.freeze({
     role: 'CustomCrossRegionExportReaderCustomResourceProviderRole10531BBD',
     handler: '__entrypoint__.handler',
     customType: 'Custom::CrossRegionExportReader',
-    codeDigest: '995bb422d7f6a33bfe7fdad08fc5b6af4bc09333949def485ca5b6e4a139570b',
+    codeDigest: 'd0d74dee1556b895517eb0c5df1c091902111a67c48b7eb2c2d35badbb5d94ef',
   }),
 });
 /**
  * Lambda layers the dev assembly may declare (owner decision on #1146, 2026-09-28: approve CDK
  * BucketDeployment's AWS CLI layer). A layer is code for every function that loads it, so like the
  * pinned providers it is reviewed by content: the zip the CLI would publish under `Content.S3Key`
- * must be exactly the reviewed file (`@aws-cdk/asset-awscli-v1` 2.2.292 `lib/layer.zip`), and no
+ * must be exactly the reviewed file (`@aws-cdk/asset-awscli-v1` 2.2.298 `lib/layer.zip`), and no
  * other layer, property or content is accepted. A CDK upgrade that changes the file is a policy change.
  *
  * 2026-10-12 (aws-cdk-lib 2.263.0 -> 2.273.0, owner-approved PR): re-pinned from 2.2.282
@@ -79,11 +86,19 @@ export const PINNED_PROVIDER_FUNCTIONS = Object.freeze({
  * registry `dist.integrity`, the lockfile `integrity` and the subject of the package's npm SLSA
  * provenance attestation (built from github.com/cdklabs/awscdk-asset-awscli,
  * `.github/workflows/release-awscli-v1.yml`, ref `awscli-v1/main`).
+ *
+ * 2026-12-29 (aws-cdk-lib 2.273.0 -> 2.279.0): re-pinned from 2.2.292 (`a50d5225...5245e7`) to
+ * 2.2.298, the version aws-cdk-lib 2.279.0 depends on exactly. Verified the same way (installed zip,
+ * fresh `npm pack` and the synthesized asset are identical; tarball sha512 = registry `dist.integrity`
+ * = provenance subject, same repository, workflow and ref). Contents: awscli 1.45.61 -> 1.46.3 (which
+ * now carries botocore / s3transfer inside), urllib3 2.7.0 -> 2.8.0, pyasn1 0.6.4 -> 0.6.5, PyYAML
+ * 6.0.3 -> 6.0.4; every source and data file equals the PyPI wheel of that version, every `.pyc`
+ * equals its source compiled with Python 3.11, and there are no symlinks.
  */
 export const PINNED_LAYERS = Object.freeze({
   AssetDeploymentAwsCliLayerC0B4D779: Object.freeze({
     description: '/opt/awscli/aws',
-    fileSha256: 'a50d5225673b37be97302ae9094308bf4f5085a325d502950adf11fbe35245e7',
+    fileSha256: '8002c6b9296dfa8d62df75be364a0580ec1dbf7a0b2291434342c76fb1ede0c5',
   }),
 });
 
